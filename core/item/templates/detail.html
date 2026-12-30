@@ -1,0 +1,51 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Detail{% endblock %}
+
+{% block content %}
+
+    <div class="grid grid-cols-5 gap-6 py-4 px-6">
+        <div class="col-span-3">
+            <img src="{{item.image.url}}" class="rounded-xl">
+        </div>
+
+         <div class="col-span-2 bg-gray-100 rounded-xl px-6 py-6">
+            <div>
+                <h1 class="text-3xl font-semibold mb-4">{{item.name}}</h1>
+            </div>
+            <div class="space-y-3">
+                <p><strong>Price:</strong> {{item.price}}</p>
+                <p><strong>Description:</strong> {{item.description}}</p>
+                <p><strong>Added on:</strong> {{item.created_on}}</p>
+            </div>
+
+            {% if item.created_by == request.user %}
+                <div class="mt-10">
+                    <a href="{% url 'item:edit' item.id %}" class="px-4 py-3 bg-teal-500 rounded-xl text-xl font-semibold hover:bg-teal-800">Edit</a>
+                    <a href="{% url 'item:delete' item.id %}" class="px-4 py-3 bg-red-500 rounded-xl text-xl font-semibold hover:bg-red-800">Delete</a>
+                </div>
+            {% else %}
+                <div class="mt-10">
+                    <a href="#" class="px-4 py-3 bg-teal-500 rounded-xl text-xl font-semibold hover:bg-teal-800">Contact Seller</a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="mt-6 px-6 py-12 bg-gray-100 rounded-xl">
+        <h1 class="text-2xl py-4 text-center">Related Items</h1>
+        
+        <div class="grid grid-cols-3 mt-12 gap-3">
+            {% for item in related_item %}
+                <div>
+                    <a href="{% url 'item:detail' item.id %}">
+                        <img src="{{item.image.url}}" class="rounded-t-xl">
+                
+                        <p class="bg-white rounded-b-xl px-6 py-4 text-xl">{{ item.name }}</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+{% endblock %}

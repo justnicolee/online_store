@@ -1,0 +1,51 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Browse{% endblock %}
+
+{% block content %}
+
+    <div class="rounded-xl bg-gray-100 grid grid-cols-4 gap-3 p-4">
+        <div class="col-span-1">
+            <form method="post" action="{% url 'item:browse' %}">
+                <input name="query" class="w-full py-4 px-6 border rounded-xl bg-white" type="text" value="{{query}}" placeholder="Search for any item...">
+
+                <button class="mt-2 py-4 px-8 text-lg bg-teal-500 hover:bg-teal-800 text-white rounded-xl">Search</button>
+            </form>
+
+            <div class="space-y-2 mt-8">
+                <h1 class="text-2xl">Categories</h1>
+                <ul>
+                    {% for category in categories %}
+                        <li>{{category.name}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-span-3">
+            <div class="grid grid-cols-3 gap-3">
+                {% for item in items %}
+                    <div>
+                        <a href="{% url 'item:detail' item.id %}">
+                            <div>
+                                <img src="{{item.image.url}}" class="rounded-t-xl">
+                            </div>
+                            <div class="bg-white rounded-b-xl py-2 px-3">
+                                <h1 class="text-xl">{{item.name}}</h1>
+                                <p>Price: {{item.price}}</p>
+                            </div>
+
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+    </div>
+
+{% endblock %}

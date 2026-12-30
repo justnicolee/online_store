@@ -1,0 +1,38 @@
+{% extends 'home/base.html' %}
+
+{% block title %}New Item{% endblock %}
+
+{% block content %}
+
+    <div class="bg-gray-100 rounded-xl mx-auto w-1/2 p-6 mt-4">
+        <h1 class="text-2xl font-semibold px-4 mb-2">New Item</h1>
+
+        <div>
+
+            <form method="post" action="." enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="space-y-2">
+                    {{ form.as_p }}                   
+                </div>
+
+                {% if form.errors %}
+                    <div class="mb-3 p-6 bg-red-100 rounded-xl">
+                        {% for field in form %}
+                            {% if field.errors %}
+                                <p><strong>{{ field.label }}:</strong> {{ field.errors }}</p>
+                            {% endif %}
+                        {% endfor %}
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button class="mt-2 bg-teal-500 hover:bg-teal-700 px-3 py-2 rounded-xl text-xl text-gray-700">Add Item</button>
+            </form>
+
+            
+        </div>
+
+    </div>
+
+{% endblock %}
